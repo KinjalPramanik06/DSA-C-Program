@@ -37,7 +37,7 @@ void convert(char in[40],char post[40])
 			post[j++]=in[i];
 		if(in[i]=='(')
 			push(&s1,in[i]);
-		if(in[i]=='+'||in[i]=='-'||in[i]=='/'||in[i]=='*')
+		if(in[i]=='+'||in[i]=='-'||in[i]=='/'||in[i]=='*' ||in[i]=='^' )
 		{
 			if(s1.top!=-1)
 			{
@@ -70,7 +70,7 @@ void convert(char in[40],char post[40])
 
 int priority(char c)
 {
-	if(c=='$')
+	if(c=='^'|| c=='~')
 		return 3;
 	if(c=='*'||c=='/')
 		return 2;
